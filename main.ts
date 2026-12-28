@@ -8,8 +8,11 @@ const path = require('path');
 const INPUT_DIR = '/input';
 const OUTPUT_DIR = '/output';
 
-// Only space (0x20) and tab (0x09) are blanks
-const isBlank = (b: number): boolean => b === 0x20 || b === 0x09;
+// Lookup table for blank check - faster than function call
+const blankLookup = new Uint8Array(256);
+blankLookup[0x20] = 1; // space
+blankLookup[0x09] = 1; // tab
+const isBlank = (b: number): boolean => blankLookup[b] === 1;
 
 function normalize(input: Buffer): Buffer {
   const len = input.length;
